@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JANNAL – Photo Booth at Express Avenue Mall, Chennai</title>
+    <meta
+      name="description"
+      content="Step inside JANNAL at Express Avenue Mall, Royapettah, Chennai. Classic walk-in vintage photo booth, mirror selfie booth, instant photo strips at ₹299, and keepsake frames."
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JANNAL" />
+    <meta property="og:title" content="JANNAL – Photo Booth at Express Avenue Mall, Chennai" />
+    <meta
+      property="og:description"
+      content="Walk-in vintage photo booth & mirror selfie studio on the 3rd Floor of Express Avenue Mall, Chennai. Instant printed strips in minutes."
+    />
+    <meta property="og:image" content="./images/og-share.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JANNAL – Photo Booth at Express Avenue Mall, Chennai" />
+    <meta
+      name="twitter:description"
+      content="Walk-in vintage photo booth & mirror selfie studio at Express Avenue Mall, Chennai. Two instant photo strips for ₹299."
+    />
+    <meta name="twitter:image" content="./images/og-share.jpg" />
+
+    <!-- Favicon (inline vintage window emblem) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23BD2734'/%3E%3Crect x='14' y='12' width='36' height='40' rx='4' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cline x1='32' y1='12' x2='32' y2='52' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3Cline x1='14' y1='32' x2='50' y2='32' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+
+    <!-- Preload critical hero image -->
+    <link rel="preload" as="image" href="./images/booth-heritage-exterior.webp" />
+
+    <!-- Google Fonts: Cormorant Garamond (editorial vintage serif) + Raleway (body/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org LocalBusiness Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "JANNAL – The Photobooth",
+        "description": "Vintage walk-in photo booth and mirror selfie studio at Express Avenue Mall, Royapettah, Chennai.",
+        "telephone": "+91-88258-14021",
+        "priceRange": "₹299",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3rd Floor, Express Avenue Mall, Whites Road, Royapettah",
+          "addressLocality": "Chennai",
+          "addressRegion": "TN",
+          "postalCode": "600014",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "22:00"
+          }
+        ],
+        "sameAs": ["https://www.instagram.com/the.jannal/"]
+      }
+    </script>
+
+    <!-- GSAP, ScrollTrigger & Lenis from CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <!-- Three.js + RoomEnvironment via CDN ESM -->
+    <script type="module">
+      (async () => {
+        try {
+          const [THREE, { RoomEnvironment }] = await Promise.all([
+            import('https://esm.sh/three@0.169.0'),
+            import('https://esm.sh/three@0.169.0/examples/jsm/environments/RoomEnvironment.js'),
+          ]);
+          window.__THREE__ = THREE;
+          window.__RoomEnvironment__ = RoomEnvironment;
+          window.dispatchEvent(new CustomEvent('jannal:three-ready'));
+        } catch (err) {
+          console.warn('Three.js CDN load skipped, using 2D fallback:', err);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

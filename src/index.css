@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --jannal-crimson: #bd2734;
+  --jannal-crimson-dark: #8c1923;
+  --jannal-ochre: #854e04;
+  --jannal-gold: #bf740f;
+  --jannal-ink: #050505;
+  --jannal-canvas: #fafafa;
+  --jannal-sand-light: #eee1cf;
+  --jannal-sand-deep: #e0cdb3;
+  --jannal-espresso: #150708;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--jannal-canvas);
+    color: var(--jannal-ink);
+    font-family: var(--font-body);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--jannal-canvas);
+    color: var(--jannal-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Analog Film Grain Overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Subtle Warm Light-Leak Vignettes */
+.light-leak-hero {
+  background:
+    radial-gradient(65% 55% at 15% 18%, rgba(191, 116, 15, 0.24) 0%, rgba(191, 116, 15, 0) 70%),
+    radial-gradient(50% 60% at 88% 82%, rgba(189, 39, 52, 0.34) 0%, rgba(189, 39, 52, 0) 72%);
+}
+
+/* Continuous Marquee Animations */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 44s linear infinite;
+}
+
+.marquee-pause-hover:hover .animate-marquee,
+.marquee-pause-hover:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Slow Wheel Spin (justmarriedbooth.com loader & hero ring) */
+@keyframes wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-wheel-spin {
+  animation: wheel-spin 42s linear infinite;
+}
+
+/* Outlined Display Text for Kinetic Marquee */
+.text-stroke-crimson {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--jannal-crimson);
+}
+
+/* Photo Hover RGB-Split & Chromatic Aberration Effect */
+.photo-glitch-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-glitch-card .rgb-layer-r,
+.photo-glitch-card .rgb-layer-b {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+}
+
+.photo-glitch-card:hover .rgb-layer-r {
+  opacity: 0.28;
+  transform: translate3d(-4px, -2px, 0) scale(1.03);
+  filter: hue-rotate(-30deg) saturate(1.8);
+}
+
+.photo-glitch-card:hover .rgb-layer-b {
+  opacity: 0.28;
+  transform: translate3d(4px, 2px, 0) scale(1.03);
+  filter: hue-rotate(170deg) saturate(1.6);
+}
+
+/* Champagne Footer Bottom Gradient matching Scene 7 -> 8 */
+.jannal-champagne-bg {
+  background: linear-gradient(
+    to bottom,
+    #fafafa 0%,
+    rgba(238, 225, 207, 0.48) 38%,
+    rgba(224, 205, 179, 0.85) 100%
+  );
+}
+
+/* Custom Cursor Hide Native on Fine Pointer Desktop */
+@media (pointer: fine) and (min-width: 1024px) {
+  body.has-viewfinder-cursor,
+  body.has-viewfinder-cursor a,
+  body.has-viewfinder-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-wheel-spin {
+    animation: none !important;
+  }
+  .photo-glitch-card:hover .rgb-layer-r,
+  .photo-glitch-card:hover .rgb-layer-b {
+    opacity: 0 !important;
+    transform: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "JANNAL — Heritage Photo Booth Studio",
+  "description": "Walk-in vintage photo booth and mirror selfie studio at Express Avenue Mall, Royapettah, Chennai. Instant photo strips, magnetic frames, and nostalgic keepsakes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
